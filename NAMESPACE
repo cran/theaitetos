@@ -3,6 +3,7 @@
 export(generate_dynamic_octahedron)
 export(matrix_euclid_constants)
 export(plot_quantum_hologram)
+export(reconstruct_empirical_field)
 importFrom(ggplot2,
   aes,
   coord_fixed,
@@ -16,4 +17,8 @@ importFrom(ggplot2,
   scale_fill_gradientn,
   theme,
   theme_void
+)
+importFrom(stats,
+  cor,
+  sd
 )

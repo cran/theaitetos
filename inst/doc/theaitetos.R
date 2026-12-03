@@ -49,7 +49,7 @@ generate_dynamic_octahedron <- function(mode = "baseline", k = NULL, t = 0, rota
   return(raumzeit_grid)
 }
 
-## ----fig.align='center', fig.width=6, fig.height=5, echo=FALSE----------------
+## ----fig.align='center', fig.width=6, fig.height=5, echo=FALSE, fig.alt="3D-to-2D oblique parallel projection of a regular octahedron showing its six orthogonal Euclidean vertices, twelve edges, and shaded triangular faces."----
 library(ggplot2)
 # Define the 6 primary spatial vertex coordinates (3D) according to Euclid
 vertices_3d <- data.frame(
@@ -107,8 +107,8 @@ ggplot() +
     plot.margin = margin(20, 20, 20, 20)
   )
 
-## ----fig.align='center', fig.width=10, fig.height=5, echo=FALSE---------------
-# Re-defining the internal core architecture for the demonstration chunk
+## ----fig.align='center', fig.width=10, fig.height=5, echo=FALSE, fig.alt="Side-by-side comparison of 200x200 scalar wave interference fields: static harmonic baseline on the left and golden-ratio modulated capsid symmetry on the right, rendered in deep purple, violet, solar gold, and white."----
+
 generate_vignette_octahedron <- function(mode = "baseline", t = 0, rotate = TRUE) {
   phi <- (1 + sqrt(5)) / 2
   k <- switch(mode,
@@ -175,4 +175,19 @@ image(matrix_dynamic,
 par(oldpar)
 # === CRAN FIX END ===
 
+
+## ----message=FALSE------------------------------------------------------------
+library(theaitetos)
+
+set.seed(42)
+empirical_scan <- data.frame(
+  X = runif(120, -10, 10),
+  Y = runif(120, -10, 10)
+)
+empirical_scan$Intensitaet <- cos(2.5 * sqrt(empirical_scan$X^2 + empirical_scan$Y^2))^2
+
+# Reconstruct continuous scalar field and rank resonance against ideal modes
+scan_analysis <- reconstruct_empirical_field(empirical_scan, rotate = FALSE)
+scan_analysis$best_match
+scan_analysis$resonance_scores
 

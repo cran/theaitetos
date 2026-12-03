@@ -1,6 +1,6 @@
 ```text
 ==========================================================================
- ++ [ T H E _ A I _ T E T O S ] : ANCIENT INTELLIGENCE MODULE (V.0.1.0)
+ ++ [ T H E _ A I _ T E T O S ] : ANCIENT INTELLIGENCE MODULE (V.0.1.1)
 --------------------------------------------------------------------------
  >> CORE SYSTEM: DETERMINISTIC SPACE-TIME GEOMETRY & QUANTUM FIELDS
  >> AUTHOR / DEVELOPER: KATHARINA MARIA BRECHT (2026)
@@ -37,15 +37,16 @@ Following the **Holographic Principle**, the structural framework and informatio
 
 ## 3. System Architecture & Operational Utility
 
-The core engine `generate_dynamic_octahedron()` computes deterministic vector projections and scalar wave superpositions. To achieve this, the package delivers a threefold operational utility to R users:
+The core engine `generate_dynamic_octahedron()` computes deterministic vector projections and scalar wave superpositions. To achieve this, the package delivers a fourfold operational utility to R users:
 
 *   **High-Level Computational Engine:** It abstracts the complex 3D-to-2D vector projections and scalar wave superpositions of regular octahedrons, eliminating the need for low-level mathematical reprogramming.
 *   **Robust Visualization Layer:** It integrates a standardized, robust visualization layer built upon 'ggplot2' to render high-resolution, interpolated continuous scalar fields out-of-the-box via `plot_quantum_hologram()`.
 *   **Multidimensional Core Selection:** It provides a runtime-configurable selection interface that dynamically adapts the wave vector distributions across four fundamental structural frameworks:
     1.  **`baseline` (Harmonic Core):** Classical unattenuated spatial baseline geometry derived directly from Euclid's *Elements* (Book XIII).
-    2.  **`capsid` (Biological Matrix):** Simulates the pulsing, energy-minimized protein configurations of spherical virus hulls based on the structural principles of *Caspar & Klug (1962)*, modulated via the Golden Ratio (\(\phi\)).
+    2.  **`capsid` (Biological Matrix):** Simulates the pulsing, energy-minimized protein configurations of spherical virus hulls based on the structural principles of *Caspar & Klug (1962)*, modulated via the Golden Ratio ($\phi$).
     3.  **`fluorite` (Mineralogical Lattice):** Reconstructs the dense atomic microcosmic crystal grids of fluorite systems mapped by *Bragg (1914)*.
     4.  **`universe` (Cosmological Quantum Boundary):** Displays high-frequency scalar interference patterns along the cosmic holographic boundary plane.
+*   **Open Empirical Scan & Reconstruction Bridge (`reconstruct_empirical_field()`):** Opens the framework beyond closed theoretical simulations so researchers, automated pipelines, and AI systems can ingest real-world spatial scan or sensor measurements (`X`, `Y`, `Intensitaet`), reconstruct continuous 200x200 scalar fields, extract spatial residuals, and evaluate structural resonance against all four ideal Euclidean reference modes.
 
 ---
 
@@ -67,15 +68,27 @@ To understand why `theaitetos` operates as a validator for **deterministic space
 To experience the quantum holographic matrices in real-time, install the package environment and launch the core interactive runner:
 
 ```r
-# Install the package environment (once published on CRAN)
-# install.packages("theaitetos")
+# Install the package environment 
+install.packages("theaitetos")
 
 # Load the package environment
 library(theaitetos)
 
 # Launch the interactive multidimensional validation runner
-# This will open the selection menu for Kapsid, Fluorit and Universe modes!
+# This will open the selection menu for capsid, fluorite and universe modes!
 demo("demo_hologram", package = "theaitetos")
+
+# Reconstruct a continuous 200x200 scalar field from empirical scan coordinates
+set.seed(42)
+sample_scan <- data.frame(
+  X = runif(120, -10, 10),
+  Y = runif(120, -10, 10)
+)
+sample_scan$Intensitaet <- cos(2.5 * sqrt(sample_scan$X^2 + sample_scan$Y^2))^2
+
+res <- reconstruct_empirical_field(sample_scan, rotate = FALSE)
+res$best_match
+
 ```
 
 ---

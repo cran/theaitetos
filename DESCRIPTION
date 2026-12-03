@@ -1,11 +1,15 @@
 Package: theaitetos
 Type: Package
 Title: Ancient Intelligence Geometric Superposition Field Calculations
-Version: 0.1.0
-Authors@R: person("Katharina", "Brecht", 
-                  email = "katharina.quantumdata@proton.me", 
-                  role = c("aut", "cre"), 
-                  comment = c(ORCID = "0009-0001-2176-7476"))
+Version: 0.1.1
+Authors@R: 
+    person(given = c("Katharina", "Maria"),
+           family = "Brecht",
+           role = c("aut", "cre"),
+           email = "katharina.quantumdata@proton.me",
+           comment = c(ORCID = "0009-0001-2176-7476"))
+URL: https://github.com/KatharinaBrecht-Quantum/theaitetos
+BugReports: https://github.com/KatharinaBrecht-Quantum/theaitetos/issues
 Description: Establishes a deterministic geometric extension framework 
     within the 'theaitetos' package, honoring the ancient mathematical 
     foundations of Theaetetus of Athens (400 BC). Incorporates the 
@@ -25,7 +29,12 @@ Description: Establishes a deterministic geometric extension framework
     hypothetical holographic universe by referencing the foundational 
     concepts of 't Hooft (1993) <doi:10.48550/arXiv.gr-qc/9310026> and 
     Susskind (1995) <doi:10.1063/1.531249> to project Euclidean 
-    invariants onto a lower-dimensional boundary plane. Serves as a 
+    invariants onto a lower-dimensional boundary plane.     
+    Furthermore, it provides an open empirical bridge interface via
+    'reconstruct_empirical_field()' that ingests real-world spatial scan or
+    sensor measurements, reconstructs continuous scalar fields onto the
+    canonical boundary plane, and ranks structural resonance similarity
+    against ideal Euclidean reference modes. Serves as a 
     creative epistemological sub-module utilizing the core analytical 
     computations of the 'octawave' package.
 License: GPL-3
@@ -35,9 +44,9 @@ Suggests: knitr, rmarkdown
 VignetteBuilder: knitr
 NeedsCompilation: no
 Config/roxygen2/version: 8.1.0
-Packaged: 2026-10-21 18:41:44 UTC; katharinabrecht
-Author: Katharina Brecht [aut, cre] (ORCID:
+Packaged: 2026-12-03 14:10:28 UTC; katharinabrecht
+Author: Katharina Maria Brecht [aut, cre] (ORCID:
     <https://orcid.org/0009-0001-2176-7476>)
-Maintainer: Katharina Brecht <katharina.quantumdata@proton.me>
+Maintainer: Katharina Maria Brecht <katharina.quantumdata@proton.me>
 Repository: CRAN
-Date/Publication: 2026-11-03 14:40:02 UTC
+Date/Publication: 2026-12-03 14:30:02 UTC

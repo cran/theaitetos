@@ -27,7 +27,7 @@ pre code {
   <hr style="border: none; border-top: 1px double #8A2BE2; width: 60%; margin: 10px auto 25px auto;">
 
   <span style="font-family: 'Courier New', monospace; color: #8A2BE2; font-weight: bold; letter-spacing: 2px;">
-    // SUBSYSTEM EXTENSION MODULE v0.1.0
+    // SUBSYSTEM EXTENSION MODULE v0.1.1
   </span>
   <h1 style="font-family: 'Georgia', serif; font-size: 2.2em; font-weight: normal; color: #05050A; margin-top: 10px; margin-bottom: 5px; letter-spacing: 1px;">
     [The_AI_tetos]
@@ -44,13 +44,14 @@ pre code {
 
 This paper introduces the theoretical framework of the R package 'theaitetos'^[The package is intentionally named 'theaitetos' using the spelling from the author's native language context, honoring the moment she first encountered the profound stereometric formulations of the ancient geometer.], designed as an epistemological extension and creative tribute to the core matrix computations of the 'octawave' architecture. It explores the structural connection between classical Euclidean geometry and deterministic quantum interference fields, bridging the gap between historical mathematics, structural virology, and crystalline physics. 
 
-To achieve this, the package delivers a threefold operational utility:
+To achieve this, the package delivers a fourfold operational utility:
 
 * First, it provides a high-level computational core engine that abstracts the complex 3D-to-2D vector projections and scalar wave superpositions of regular octahedrons, eliminating the need for low-level mathematical reprogramming.
 * Second, it integrates a standardized, robust visualization layer built upon 'ggplot2' to render high-resolution, interpolated continuous scalar fields out-of-the-box.
 * Third, it delivers a runtime-configurable selection interface that dynamically adapts the underlying wave vector configurations across multiple physical and biological dimensions.
+* Fourth, it provides an open empirical bridge interface via `reconstruct_empirical_field()` that ingests real-world spatial scan or sensor measurements, reconstructs continuous scalar fields onto the canonical boundary plane (defined operationally as a standardized, scale-normalized \([-2.5, 2.5]^2\) 2D computational grid), and ranks structural resonance similarity against ideal Euclidean reference modes.
 
-Operating under the modern theoretical paradigm of a hypothetical holographic universe — wherein higher-dimensional spacetime data is mathematically projected as discrete field configurations onto a distant, lower-dimensional boundary plane — this architecture models the translation of Euclidean invariants into accessible boundary data. Crucially, this framework acts as a computational homage to the historical Greek mathematician Theaetetus of Athens (400 BC), who first proved the mathematical structure of the regular solids. By transforming his foundational stereometric definitions into executable, reproducible computer code, this module serves as a creative epistemological validator and educational tool—ensuring that this historic mathematical footprint remains permanently compiled within the open-source continuum of computational sciences.
+Distinct from this operational 2D normalization grid, the broader epistemological vision of the package is rooted in a cosmological analogy: operating under the modern theoretical paradigm of a hypothetical holographic universe — wherein higher-dimensional spacetime data is mathematically projected as discrete field configurations onto a distant, lower-dimensional boundary plane — this architecture models the translation of Euclidean invariants into accessible boundary data. Crucially, this framework acts as a computational homage to the historical Greek mathematician Theaetetus of Athens (400 BC), who first proved the mathematical structure of the regular solids. By transforming his foundational stereometric definitions into executable, reproducible computer code, this module serves as a creative epistemological validator and educational tool—ensuring that this historic mathematical footprint remains permanently compiled within the open-source continuum of computational sciences.
 
 ***
 
@@ -161,7 +162,7 @@ generate_dynamic_octahedron <- function(mode = "baseline", k = NULL, t = 0, rota
 
 This section visualizes the true three-dimensional coordinate system of the regular octahedron as defined by classical geometry. The six fundamental vertices form the symmetric orthogonal spatial framework with a solid modern fill.
 
-```{r, fig.align='center', fig.width=6, fig.height=5, echo=FALSE}
+```{r, fig.align='center', fig.width=6, fig.height=5, echo=FALSE, fig.alt="3D-to-2D oblique parallel projection of a regular octahedron showing its six orthogonal Euclidean vertices, twelve edges, and shaded triangular faces."}
 library(ggplot2)
 # Define the 6 primary spatial vertex coordinates (3D) according to Euclid
 vertices_3d <- data.frame(
@@ -250,8 +251,8 @@ Below, the computational engine simulates the exact mathematical baseline struct
 * **The Harmonic Baseline:** The classical, unattenuated orthogonal space-cross.
 * **The Biological Capsid:** Pulsing wave frequencies modulated via the Golden Ratio.
 
-```{r, fig.align='center', fig.width=10, fig.height=5, echo=FALSE}
-# Re-defining the internal core architecture for the demonstration chunk
+```{r, fig.align='center', fig.width=10, fig.height=5, echo=FALSE, fig.alt="Side-by-side comparison of 200x200 scalar wave interference fields: static harmonic baseline on the left and golden-ratio modulated capsid symmetry on the right, rendered in deep purple, violet, solar gold, and white."}
+
 generate_vignette_octahedron <- function(mode = "baseline", t = 0, rotate = TRUE) {
   phi <- (1 + sqrt(5)) / 2
   k <- switch(mode,
@@ -323,6 +324,30 @@ par(oldpar)
 <p align="center" style="font-size: 0.85em; color: #8F9BB3; font-style: italic; padding: 0 40px; margin-top: 15px; margin-bottom: 25px;">
   <strong>Figure 2:</strong> Comparative scalar field analysis. Left: Static baseline grid ($t = 0$) proving the geometric matrix symmetry. Right: Active phase-space rotation ($t = \pi/4$) displaying dynamic energy distributions in Capsid Mode, where waves are precisely regulated via the Golden Ratio.
 </p>
+
+### 6.3 Open Empirical Bridge: Reconstructing Real-World Scan Data
+
+Beyond pure theoretical simulation, `'theaitetos'` provides an open empirical interface (`reconstruct_empirical_field()`) designed for researchers, laboratories, and automated analytical pipelines. Any external spatial measurement or sensor scan (`data.frame` or `matrix` containing `X`, `Y`, and `Intensitaet`) can be normalized onto the canonical $[-2.5, 2.5]^2$ Euclidean boundary plane, reconstructed into a continuous 200x200 scalar field, and compared against all four ideal octahedral resonance modes.
+
+
+```{r, message=FALSE}
+library(theaitetos)
+
+set.seed(42)
+empirical_scan <- data.frame(
+  X = runif(120, -10, 10),
+  Y = runif(120, -10, 10)
+)
+empirical_scan$Intensitaet <- cos(2.5 * sqrt(empirical_scan$X^2 + empirical_scan$Y^2))^2
+
+# Reconstruct continuous scalar field and rank resonance against ideal modes
+scan_analysis <- reconstruct_empirical_field(empirical_scan, rotate = FALSE)
+scan_analysis$best_match
+scan_analysis$resonance_scores
+```
+
+Both `scan_analysis$reconstructed_field` and `scan_analysis$residual_field` follow the exact `X`, `Y`, `Intensitaet` schema and can be passed directly into `plot_quantum_hologram()` for immediate visual inspection.
+
 
 ***
 
